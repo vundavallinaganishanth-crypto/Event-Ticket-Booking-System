@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-violet; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply btn bg-violet text-white hover:bg-violet-dark; }
+  .btn-ghost { @apply btn border border-ink/20 bg-white text-ink hover:border-ink/50; }
+  .btn-danger { @apply btn border border-coral/40 bg-white text-coral hover:bg-coral hover:text-white; }
+  .field { @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2 text-sm placeholder:text-ink/40; }
+  .label { @apply mb-1 block text-xs font-bold text-ink/70; }
+
+  /* Ticket shape: a card with notches cut out where the stub is torn off */
+  .ticket {
+    --notch: 10px;
+    @apply relative bg-white shadow-sm;
+    -webkit-mask: radial-gradient(circle var(--notch) at var(--cut-x, 100%) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle var(--notch) at var(--cut-x, 100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle var(--notch) at var(--cut-x, 100%) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle var(--notch) at var(--cut-x, 100%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+}
